@@ -51,18 +51,19 @@ if __name__ == '__main__':
 
 Explanation:
 
-Import necessary modules: inkex for interacting with Inkscape, datetime for logging timestamps.
-LockAllLayers class: This class defines the extension.
-__init__(): Initializes the extension and sets up logging.
-effect(): This is the main function that is executed when the extension is run.
-Selects all layers in the document using an XPath expression.
-Iterates through the layers and sets the sodipodi:insensitive attribute to true to lock each layer.
-Saves the changes to the SVG document.
-print_to_log(): This helper function writes messages to a log file.
-INX file (lock_all_layers.inx)
+1. Import necessary modules: `inkex` for interacting with Inkscape, `datetime` for logging timestamps.
+2. `LockAllLayers` class: This class defines the extension.
+ * `__init__()`: Initializes the extension and sets up logging.
+ * `effect()`: This is the main function that is executed when the extension is run.
+  * Selects all layers in the document using an XPath expression.
+  * Iterates through the layers and sets the `sodipodi:insensitive` attribute to `true` to lock each layer.
+  * Saves the changes to the SVG document.
+ * `print_to_log()`: This helper function writes messages to a log file.
 
-XML
-```
+
+INX file (`lock_all_layers.inx`)
+
+```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <inkscape-extension xmlns="[http://www.inkscape.org/namespace/inkscape/extension](http://www.inkscape.org/namespace/inkscape/extension)">
     <_name>Lock All Layers</_name>
@@ -75,16 +76,12 @@ XML
     </effect>
     <script>
         <command reldir="extensions" interpreter="python">lock_all_layers.py</command> 1    
- 1. 
-[github.com](https://github.com/fluffware/export_layer_combinations)
-github.com
- 
     </script>
 </inkscape-extension>
 Use code [with caution.](https://github.com/faq#coding)
 ```
 Explanation:
 
-<_name>: Specifies the name of the extension in the Inkscape menu.
-<id>: Provides a unique identifier for the extension.
-<command>: Specifies the path to the Python script.
+`<_name>`: Specifies the name of the extension in the Inkscape menu.
+`<id>`: Provides a unique identifier for the extension.
+`<command>`: Specifies the path to the Python script.
